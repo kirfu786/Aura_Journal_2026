@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default Deny Catch-All Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // User-Isolated Interactions Subcollection: Zero Cross-User Leakage
+    match /users/{userId}/interactions/{interactionId} {
+      // Direct Owner Bound Access: Only the authenticated owner can read, list, create, update, or delete
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
+

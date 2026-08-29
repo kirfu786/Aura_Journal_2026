@@ -1,0 +1,36 @@
+{
+  "entities": {
+    "JournalInteraction": {
+      "title": "JournalInteraction",
+      "description": "A user-isolated reflective journal entry or multi-turn conversational session with Gemini.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "description": "Unique identifier for the interaction" },
+        "userId": { "type": "string", "maxLength": 128, "description": "Owner user ID matching request.auth.uid" },
+        "title": { "type": "string", "maxLength": 200, "description": "Title of the journal entry" },
+        "category": { "type": "string", "maxLength": 64, "description": "Category e.g. Reflection, Brainstorm, Strategy, Gratitude" },
+        "prompt": { "type": "string", "maxLength": 10000, "description": "Original or latest user prompt" },
+        "response": { "type": "string", "maxLength": 20000, "description": "Gemini AI response" },
+        "summary": { "type": "string", "maxLength": 3000, "description": "Automated session synthesis" },
+        "keyTakeaways": { "type": "array", "description": "Extracted key takeaways" },
+        "tags": { "type": "array", "description": "Topic tags" },
+        "turns": { "type": "array", "description": "Complete conversational history turns" },
+        "persona": { "type": "string", "maxLength": 32, "description": "Cognitive mentor persona used" },
+        "moodAura": { "type": "string", "maxLength": 32, "description": "Emotional mood valence" },
+        "moodScore": { "type": "number", "description": "1 to 10 mood score" },
+        "wordCount": { "type": "number", "description": "Total word count in session" },
+        "pinned": { "type": "boolean", "description": "Whether the entry is pinned to top" },
+        "followUpSuggestion": { "type": "string", "maxLength": 1000, "description": "Next deep prompt question" },
+        "createdAt": { "type": "string", "maxLength": 64, "description": "ISO timestamp created" },
+        "updatedAt": { "type": "string", "maxLength": 64, "description": "ISO timestamp updated" }
+      },
+      "required": ["id", "userId", "title", "prompt", "response", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/interactions/{interactionId}": {
+      "schema": "JournalInteraction",
+      "description": "User-isolated collection of journal reflections with zero cross-user access."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Aura Journal",
+  "description": "A vibrant, mindful personal journaling sanctuary powered by Gemini with colorful mood auras, reflective AI companions, focus soundscapes, and private cloud storage.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
